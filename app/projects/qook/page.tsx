@@ -40,7 +40,7 @@ export default function QookPage() {
   return (
     <main className={`${shared.stage} ${styles.page} ${fraunces.variable}`}>
       <div className={styles.wrap}>
-        <ProjectHeader />
+        <ProjectHeader showContactArrows={false} />
         <section className={styles.hero} aria-labelledby="qook-title">
           <div className={styles.intro}>
             <p className={styles.label}>iOS beta &nbsp;·&nbsp; Build 15</p>
@@ -64,20 +64,20 @@ export default function QookPage() {
               into five dinner ideas.
             </p>
             <a href="#qook-walkthrough" className={styles.jump}>
-              See inside the app <span aria-hidden="true">↓</span>
+              See inside the app
             </a>
           </div>
           <DishGallery />
         </section>
         <Walkthrough />
         <footer className={styles.footer}>
-          <Link href="/projects">← All projects</Link>
+          <Link href="/projects">All projects</Link>
           <a
             href="https://x.com/zachoelsner"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Follow Qook updates on X ↗
+            Follow Qook updates on X
           </a>
         </footer>
       </div>

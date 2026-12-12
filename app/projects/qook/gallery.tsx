@@ -214,9 +214,7 @@ export function Walkthrough() {
                 }}
               >
                 <Capture screen={screen} />
-                <span>
-                  {screen[1]} <span aria-hidden="true">↗</span>
-                </span>
+                <span>{screen[1]}</span>
               </button>
             ))}
           </div>
@@ -252,9 +250,7 @@ export function Walkthrough() {
             type="button"
             aria-label="Previous screenshot"
             onClick={() => move(-1)}
-          >
-            ←
-          </button>
+          />
           <p aria-live="polite">
             {screens[current][1]}
             <small>
@@ -265,9 +261,7 @@ export function Walkthrough() {
             type="button"
             aria-label="Next screenshot"
             onClick={() => move(1)}
-          >
-            →
-          </button>
+          />
         </div>
       </dialog>
     </div>

@@ -92,19 +92,13 @@ main.page::before {
   max-width: 44ch;
 }
 .jump {
-  display: inline-flex;
-  gap: 24px;
-  align-items: center;
+  display: inline-block;
   padding: 14px 23px;
   background: var(--ink);
   color: var(--paper);
   font-size: 15px;
   font-weight: 600;
   border-radius: 15px;
-}
-.jump span {
-  font-size: 21px;
-  line-height: 1;
 }
 .jump:hover {
   background: #41543a;
@@ -197,10 +191,6 @@ button.shot {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-}
-.shot > span span {
-  color: var(--rust);
-  margin-left: 3px;
 }
 .shot:hover > span {
   color: var(--rust);
@@ -301,6 +291,17 @@ button.shot {
   gap: 8px;
   text-align: center;
   font-weight: 600;
+}
+.controls button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);
+}
+.controls button:first-child::before {
+  transform: translateX(2px) rotate(-135deg);
 }
 .controls small {
   display: block;

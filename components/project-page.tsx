@@ -76,7 +76,11 @@ function scaleHalfStyle(style: CSSProperties): CSSProperties {
   return out
 }
 
-export function ProjectHeader() {
+export function ProjectHeader({
+  showContactArrows,
+}: {
+  showContactArrows?: boolean
+}) {
   return (
     <header className={styles.top}>
       <Link className={styles.brand} href="/">
@@ -86,6 +90,7 @@ export function ProjectHeader() {
         <Link href="/projects">projects</Link>
         <Link href="/about">about</Link>
         <ContactCard
+          showArrows={showContactArrows}
           className={`${styles.pill} ${styles.pillNav} ${styles.accent}`}
         />
       </nav>

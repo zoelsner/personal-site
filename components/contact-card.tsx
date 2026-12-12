@@ -6,7 +6,14 @@ import styles from "./contact-card.module.css"
 
 const EMAIL = "zachoelsner@gmail.com"
 
-export function ContactCard({ className }: { className?: string }) {
+export function ContactCard({
+  className,
+  showArrows = true,
+}: {
+  className?: string
+  showArrows?: boolean
+}) {
+  const linkSuffix = showArrows ? " ↗" : ""
   const dialogRef = useRef<HTMLDialogElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -91,8 +98,8 @@ export function ContactCard({ className }: { className?: string }) {
           Have something in mind? Let’s talk.
         </p>
         <div className={styles.actions}>
-          <a className={styles.action} href={`mailto:${EMAIL}`}>email me ↗</a>
-          <a className={`${styles.action} ${styles.secondary}`} href="https://www.linkedin.com/in/zacharyoelsner/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a className={styles.action} href={`mailto:${EMAIL}`}>email me{linkSuffix}</a>
+          <a className={`${styles.action} ${styles.secondary}`} href="https://www.linkedin.com/in/zacharyoelsner/" target="_blank" rel="noopener noreferrer">LinkedIn{linkSuffix}</a>
         </div>
         <div className={styles.emailRow}>
           <input ref={emailRef} aria-label="Email address" value={EMAIL} readOnly onFocus={(event) => event.currentTarget.select()} />
