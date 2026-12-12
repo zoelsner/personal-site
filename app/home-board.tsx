@@ -16,10 +16,11 @@ const V3 = {
   plum: "#7A5A7F",
   olive: "#5a7a3a",
   muted: "#a8b0c4",
+  terracotta: "#F19A72",
 }
 
 type Half = { cx: number; cy: number; w: number; rot: number; bg: string }
-type SceneKey = "home" | "ftp" | "sandlot" | "dockme" | "siggy" | "tele"
+type SceneKey = "home" | "ftp" | "qook" | "dockme" | "siggy" | "tele"
 
 const vH = (cx: number, cy: number, w: number, rot: number, bg: string): Half => ({
   cx,
@@ -111,22 +112,23 @@ const V3_SCENES: Record<SceneKey, Scene> = {
       vH(1105, 140, 110, 0, V3.gold), // sun
     ],
   },
-  sandlot: {
-    kicker: "helps me not suck at fantasy baseball",
-    acc: V3.tomato,
+  qook: {
+    kicker: "five dinners, matched to your energy",
+    acc: V3.terracotta,
     halves: [
-      // the baseball — two halves make the ball, two arcs make the stitches
-      vH(300, 213, 170, 0, V3.cream),
-      vH(300, 258, 170, 180, V3.cream),
-      vH(262, 225, 54, -58, V3.tomato),
-      vH(338, 248, 54, 122, V3.tomato),
-      // the diamond
-      vH(870, 360, 56, 45, V3.cream),
-      vH(1000, 280, 56, 45, V3.cream),
-      vH(870, 200, 56, 45, V3.cream),
-      vH(740, 280, 56, 45, V3.cream),
-      vH(870, 285, 40, 0, V3.tomato), // mound
-      vH(1080, 130, 150, 0, V3.gold), // outfield sun
+      // energy meter — 15 / 30 / 45 / 60+ on a y=200 baseline; two filled = the 30-min pick
+      vH(150, 190, 40, 0, V3.terracotta),
+      vH(209, 187, 54, 0, V3.terracotta),
+      vH(282, 183, 68, 0, V3.navy),
+      vH(369, 180, 82, 0, V3.navy),
+      // a hand of five — dealt on a gentle arc, the keeper lifted and bigger
+      vH(405, 300, 96, -16, V3.olive),
+      vH(875, 300, 96, 16, V3.plum),
+      vH(514, 268, 96, -8, V3.gold),
+      vH(766, 268, 96, 8, V3.cream),
+      vH(640, 245, 124, 0, V3.terracotta),
+      // tonight — a half-moon
+      vH(1085, 185, 110, 90, V3.cream),
     ],
   },
   dockme: {
@@ -148,7 +150,7 @@ const V3_SCENES: Record<SceneKey, Scene> = {
 
 const V3_CHIPS: { key: SceneKey; label: string; href: string }[] = [
   { key: "ftp", label: "Farm to People", href: "/projects/ftp" },
-  { key: "sandlot", label: "Sandlot", href: "/projects/sandlot" },
+  { key: "qook", label: "Qook", href: "/projects/qook" },
   { key: "dockme", label: "LastDock", href: "/projects/lastdock" },
   { key: "siggy", label: "Siggy", href: "/projects/siggy" },
   { key: "tele", label: "Pass the Doodle", href: "/projects/telestrations" },

@@ -48,6 +48,9 @@ test.describe("homepage", () => {
     await expect(chips).toBeVisible()
     await expectSeparated(heading, chips)
     await expectNoHorizontalOverflow(page)
+
+    await chips.getByRole("link", { name: "Qook" }).focus()
+    await expect(page.getByText("five dinners, matched to your energy")).toBeVisible()
   })
 
   test("keeps the home composition usable on mobile", async ({ page }) => {
@@ -61,7 +64,8 @@ test.describe("homepage", () => {
     await expect(
       page.getByRole("link", { name: "Farm to People" })
     ).toBeVisible()
-    await expect(page.getByRole("link", { name: "Sandlot" })).toBeVisible()
+    await expect(page.getByRole("link", { name: "Qook" })).toBeVisible()
+    await expect(chips.getByRole("link", { name: "Sandlot" })).toHaveCount(0)
     await expect(page.getByRole("link", { name: "LastDock" })).toBeVisible()
     await expect(page.getByRole("link", { name: "Siggy" })).toBeVisible()
     await expect(
@@ -80,9 +84,9 @@ test.describe("homepage", () => {
     await expect(
       page.getByRole("link", { name: "Farm to People" })
     ).toHaveAttribute("href", "/projects/ftp")
-    await expect(page.getByRole("link", { name: "Sandlot" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Qook" })).toHaveAttribute(
       "href",
-      "/projects/sandlot"
+      "/projects/qook"
     )
     await expect(page.getByRole("link", { name: "LastDock" })).toHaveAttribute(
       "href",
@@ -100,6 +104,7 @@ test.describe("homepage", () => {
       "/projects",
       "/about",
       "/projects/ftp",
+      "/projects/qook",
       "/projects/sandlot",
       "/projects/lastdock",
       "/projects/siggy",
