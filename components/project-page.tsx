@@ -76,6 +76,23 @@ function scaleHalfStyle(style: CSSProperties): CSSProperties {
   return out
 }
 
+export function ProjectHeader() {
+  return (
+    <header className={styles.top}>
+      <Link className={styles.brand} href="/">
+        Zach
+      </Link>
+      <nav className={styles.nav} aria-label="Primary">
+        <Link href="/projects">projects</Link>
+        <Link href="/about">about</Link>
+        <ContactCard
+          className={`${styles.pill} ${styles.pillNav} ${styles.accent}`}
+        />
+      </nav>
+    </header>
+  )
+}
+
 export function ProjectPage({
   name,
   accent,
@@ -134,18 +151,7 @@ export function ProjectPage({
   return (
     <main className={styles.stage} style={stageStyle}>
       <div className={styles.inner}>
-        <header className={styles.top}>
-          <Link className={styles.brand} href="/">
-            Zach
-          </Link>
-          <nav className={styles.nav} aria-label="Primary">
-            <Link href="/projects">projects</Link>
-            <Link href="/about">about</Link>
-            <ContactCard
-              className={`${styles.pill} ${styles.pillNav} ${styles.accent}`}
-            />
-          </nav>
-        </header>
+        <ProjectHeader />
 
         <div className={styles.backRow}>
           <Link className={styles.back} href={backHref}>
