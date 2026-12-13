@@ -76,7 +76,7 @@ export default function FarmToPeoplePage() {
               >
                 Open the app
               </a>
-              <span>Sign-in required</span>
+              <span>Try three sample dinners before signing in</span>
             </div>
           </div>
           <figure className={styles.demo}>

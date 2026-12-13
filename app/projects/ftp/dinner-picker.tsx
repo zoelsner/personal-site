@@ -17,21 +17,21 @@ type Dinner = {
 
 const dinners: Dinner[] = [
   {
-    dish: "pasta",
-    title: ["Mushroom pasta", "with ramps"],
-    subtitle: "Brown the mushrooms. Toss in the ramps last.",
-    word: "RAMPS",
-    time: 30,
+    dish: "toast",
+    title: ["Mushroom toast", "with a jammy egg"],
+    subtitle: "Brown the mushrooms in butter. Top sourdough with a 7-minute egg.",
+    word: "TOAST",
+    time: 15,
     tone: ["#d3e6a1", "#99ba58", "#193e25", "#f8f6cd"],
     ingredients: [
-      ["ramp", 16, 23, 11, -13],
-      ["parm", 25.5, 47, 4.3, 3],
+      ["shroom", 16, 23, 8.6, -13],
+      ["herb", 25.5, 47, 7.2, 12],
       ["shroom", 83, 22, 7.7, 24],
       ["leaf", 89.6, 48.5, 7.4, 61],
       ["shroom", 7, 49, 6.2, -68],
-      ["parm", 71, 14, 3.6, 55],
+      ["herb", 71, 14, 6.5, 42],
       ["leaf", 74.9, 56.4, 4.4, 102],
-      ["parm", 93, 29, 2.6, -24],
+      ["shroom", 93, 29, 4.8, -24],
     ],
   },
   {
@@ -54,10 +54,10 @@ const dinners: Dinner[] = [
   },
   {
     dish: "chops",
-    title: ["Crispy pork chops", "with apple slaw"],
+    title: ["Seared pork chops", "with apple slaw"],
     subtitle: "Cast iron for the chops. Apple and fennel for crunch.",
     word: "APPLES",
-    time: 18,
+    time: 25,
     tone: ["#f9dc8a", "#efa849", "#642e18", "#fff4cb"],
     ingredients: [
       ["apple", 15, 23, 12, -22],

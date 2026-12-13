@@ -6,7 +6,7 @@ export const contentType = "image/png"
 
 export default async function Image() {
   return createOG({
-    kicker: "shipped · 2025 · in production",
+    kicker: "independent project, built as a customer",
     title: "Farm to People",
     tagline: "three meals from your actual box.",
     accent: "#2D5A3D",

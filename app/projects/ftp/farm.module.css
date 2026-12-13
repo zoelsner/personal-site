@@ -166,8 +166,8 @@
 .plate {
   position: absolute;
   left: 50%;
-  top: 39.5%;
-  width: min(44cqw, 59cqh);
+  top: 40.5%;
+  width: min(56cqw, 82cqh);
   transform: translate(-50%, -50%);
   cursor: pointer;
   z-index: 2;
@@ -175,11 +175,11 @@
 .plate:before {
   content: "";
   position: absolute;
-  inset: 4%;
+  inset: 10% 4% 4%;
   border-radius: 50%;
-  transform: translate(4%, 7%);
+  transform: translate(3%, 9%);
   background: #432b17;
-  opacity: 0.22;
+  opacity: 0.2;
   filter: blur(1.45cqw);
 }
 .plate svg {
@@ -481,7 +481,7 @@
   }
   .plate {
     top: 47.8%;
-    width: 62%;
+    width: 78%;
   }
   .word {
     top: 27%;

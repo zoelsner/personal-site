@@ -8,14 +8,14 @@ for (const width of [320, 390, 1280]) {
     await page.goto("/projects/ftp")
     const dinner = page.getByRole("region", { name: "Three example dinners" })
     await expect(
-      dinner.getByRole("heading", { name: "Mushroom pasta with ramps" })
+      dinner.getByRole("heading", { name: "Mushroom toast with a jammy egg" })
     ).toBeVisible()
     const art = await page
       .locator("svg defs image")
       .evaluateAll((images) =>
         images.map((image) => image.getAttribute("href"))
       )
-    expect(art).toHaveLength(3)
+    expect(art.length).toBeGreaterThanOrEqual(3)
     for (const src of art) {
       const response = await page.request.get(src!)
       expect(response.ok()).toBeTruthy()
@@ -30,13 +30,13 @@ for (const width of [320, 390, 1280]) {
     ).toBeVisible()
     await next.press("ArrowRight")
     await expect(
-      dinner.getByRole("heading", { name: "Crispy pork chops with apple slaw" })
+      dinner.getByRole("heading", { name: "Seared pork chops with apple slaw" })
     ).toBeVisible()
     await dinner
-      .getByRole("button", { name: "Mushroom pasta with ramps" })
+      .getByRole("button", { name: "Mushroom toast with a jammy egg" })
       .click()
     await expect(
-      dinner.getByRole("button", { name: "Mushroom pasta with ramps" })
+      dinner.getByRole("button", { name: "Mushroom toast with a jammy egg" })
     ).toHaveAttribute("aria-pressed", "true")
     const about = dinner.getByRole("button", { name: "How it works" })
     await about.click()

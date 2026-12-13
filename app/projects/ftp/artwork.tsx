@@ -1,12 +1,13 @@
 import { getImageProps } from "next/image"
 
-// Reuse the three original paintings for the plates, thumbnails and garnishes.
-// All the cutouts below share the same 540-unit coordinate system.
-function painting(name: string) {
+// The three approved side-view paintings render the hero plates and picker
+// thumbnails, while the original overhead squares still supply the floating
+// garnish cutouts (shroom, leaf, pomelo, segment, apple).
+function painting(name: string, width = 540, height = 540) {
   return getImageProps({
     src: "/food-illustrations/" + name + ".jpg",
-    width: 540,
-    height: 540,
+    width,
+    height,
     alt: "",
   }).props.src
 }
@@ -21,6 +22,24 @@ export function Watercolors() {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
+        <image
+          id="sidepic0"
+          href={painting("mushroom-toast", 1080, 607)}
+          width="1080"
+          height="607"
+        />
+        <image
+          id="sidepic1"
+          href={painting("sea-bass-pomelo", 1080, 607)}
+          width="1080"
+          height="607"
+        />
+        <image
+          id="sidepic2"
+          href={painting("pork-chop-apple-slaw", 1080, 607)}
+          width="1080"
+          height="607"
+        />
         <image
           id="platepic0"
           href={painting("mushroom-pasta")}
@@ -39,67 +58,17 @@ export function Watercolors() {
           width="540"
           height="540"
         />
-        <clipPath id="bowl">
-          <path d="M26 268C26 132 133 35 267 35C399 35 506 131 506 266C506 399 406 505 266 504C134 505 26 404 26 268Z" />
+        <clipPath id="stoneware">
+          <ellipse cx="539.5" cy="310.5" rx="414" ry="243" />
         </clipPath>
-        <g id="pasta">
-          <use href="#platepic0" clipPath="url(#bowl)" />
+        <g id="toast">
+          <use href="#sidepic0" clipPath="url(#stoneware)" />
         </g>
-        <radialGradient id="bone" cx=".62" cy=".31" r=".7">
-          <stop stopColor="#fffaf0" />
-          <stop offset=".75" stopColor="#ffedcf" />
-          <stop offset="1" stopColor="#edc698" />
-        </radialGradient>
-        <g id="china">
-          <use href="#pasta" />
-          <path
-            d="M55 257C60 137 149 62 266 61C393 61 480 150 478 267C478 397 373 473 263 473C154 473 45 383 55 257"
-            fill="url(#bone)"
-          />
-          <ellipse
-            cx="266"
-            cy="267"
-            rx="216"
-            ry="210"
-            fill="none"
-            stroke="#b29667"
-            strokeWidth="3"
-            opacity=".44"
-          />
-          <ellipse
-            cx="266"
-            cy="267"
-            rx="205"
-            ry="198"
-            fill="none"
-            stroke="#bd905d"
-            strokeDasharray="3 14.5"
-            strokeWidth="4"
-            strokeLinecap="round"
-            opacity=".55"
-          />
-        </g>
-        <clipPath id="fillet">
-          <path d="M1 230L14 231L23 238L37 222L52 217L72 242L88 251L76 230L58 219L48 192L33 174L34 159Q59 125 107 112L131 102L154 100L182 107L218 115L266 124L285 106L308 103L342 99L380 111L401 136L409 113L419 117L409 148L423 153L453 134L479 150L499 188L523 224Q534 240 509 260L486 263L478 263L501 285L518 285L533 306L526 331L520 344L519 370L495 390L458 407L424 412L391 407L350 428L379 447L405 445L402 456L334 446L329 470L306 473L287 451L253 450L225 424L214 421L182 436L125 447L76 429Q35 410 56 366L14 354L7 350L18 323L45 298L50 282L17 280L3 259Z" />
-        </clipPath>
         <g id="bass">
-          <use href="#china" />
-          <g transform="translate(61 37) scale(.76 .81)">
-            <use href="#platepic1" clipPath="url(#fillet)" />
-          </g>
+          <use href="#sidepic1" clipPath="url(#stoneware)" />
         </g>
-        <clipPath id="chop">
-          <path d="M81 110L91 77L116 51L150 38L172 18L199 11L220 21L239 19L253 34L264 43L269 33L251 27L256 9L279 15L275 0L289 4L302 2L318 6L329 2L334 4L342 1L349 10L356 4L364 11L367 4L396 37L417 52L437 41L441 51L428 61L435 79L450 75L456 84L441 93L446 111L464 97L455 117L420 128L448 143L433 155L425 174L400 193L366 198L349 187L308 211L280 231L248 239L197 241L160 223L145 206L130 186L127 165L98 142Z" />
-        </clipPath>
         <g id="chops">
-          <use href="#china" />
-          <g transform="translate(-5 118) scale(1.005 1.21)">
-            <use href="#platepic2" clipPath="url(#chop)" />
-            <use
-              href="#herb"
-              transform="translate(260 31) rotate(59) scale(.56 .73) translate(-74 -65)"
-            />
-          </g>
+          <use href="#sidepic2" clipPath="url(#stoneware)" />
         </g>
         <clipPath id="fruit">
           <path d="M452 306Q473 284 500 292L501 299Q477 297 465 319Q526 324 521 392C515 440 460 481 406 472C360 465 317 424 337 374C343 336 385 283 431 297Z" />
@@ -249,9 +218,9 @@ export function Watercolors() {
 }
 
 const bounds = {
-  pasta: "17 24 500 490",
-  bass: "17 24 500 490",
-  chops: "17 24 500 490",
+  toast: "122 64 836 494",
+  bass: "122 64 836 494",
+  chops: "122 64 836 494",
   shroom: "202 323 92 108",
   leaf: "149 146 143 190",
   parm: "126 263 117 122",
