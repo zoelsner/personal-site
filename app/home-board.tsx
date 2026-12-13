@@ -385,6 +385,7 @@ export default function HomeBoard({ fontClassName }: { fontClassName: string }) 
 
   return (
     <main
+      data-home-board=""
       className={`${styles.scalerOuter} ${mobile ? styles.isMobile : ""} ${fontClassName}`}
     >
       <div
@@ -425,9 +426,10 @@ export default function HomeBoard({ fontClassName }: { fontClassName: string }) 
                   mobile
                     ? {
                         // Map the 1280×820 home-scene coords into the fluid
-                        // scatter zone (cy spans ~150–370 in the design space).
-                        left: `${((h.cx / 1280) * 100).toFixed(2)}%`,
-                        top: `${(((h.cy - 150) / 220) * 100).toFixed(2)}%`,
+                        // scatter zone with top/bottom margin so shapes don't
+                        // clip against the header or viewport edge on Duo.
+                        left: `${(8 + (h.cx / 1280) * 84).toFixed(2)}%`,
+                        top: `${(18 + ((h.cy - 150) / 220) * 64).toFixed(2)}%`,
                         transform: "translate(-50%, -50%)",
                       }
                     : {
@@ -493,7 +495,7 @@ export default function HomeBoard({ fontClassName }: { fontClassName: string }) 
               </span>
             </h1>
             <p className={styles.tagline}>
-              strategy, operations & analytics by day. building useful tools on my own time, often involving food.
+              AI, analytics &amp; ops by day. Building apps and making videos the rest of the time.
             </p>
           </div>
 

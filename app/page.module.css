@@ -298,6 +298,7 @@
   display: block;
   height: auto;
   min-height: 100svh;
+  min-height: 100dvh;
 }
 
 .isMobile .scaler {
@@ -310,15 +311,19 @@
   width: 100%;
   height: auto;
   min-height: 100svh;
-  padding: 20px 20px calc(18px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+    calc(18px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
 }
 
 .isMobile .top {
   position: static;
+  gap: 10px;
 }
 
 .isMobile .brand {
   font-size: 22px;
+  flex-shrink: 0;
 }
 
 .isMobile .nav {
@@ -329,23 +334,24 @@
 .isMobile .sayhi {
   padding: 6px 13px;
   font-size: 10px;
+  white-space: nowrap;
 }
 
 .isMobile .field {
   position: relative;
   flex: 1 1 auto;
-  min-height: 160px;
-  margin-top: 12px;
+  min-height: 120px;
+  margin-top: 8px;
 }
 
 .isMobile .center {
   position: static;
-  margin: 18px 0 30px;
+  margin: 14px 0 24px;
 }
 
 .isMobile .kickwrap {
   height: auto;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .isMobile .kicker {
@@ -354,15 +360,17 @@
 }
 
 .isMobile .name {
-  font-size: clamp(56px, 17.5vw, 80px);
+  font-size: clamp(50px, 16vw, 76px);
   letter-spacing: -2px;
-  line-height: 1.05;
+  line-height: 1.02;
   white-space: normal;
 }
 
 .isMobile .tagline {
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.48;
+  max-width: 380px;
 }
 
 .isMobile .dot {
@@ -381,16 +389,128 @@
 }
 
 .isMobile .chip {
-  padding: 11px 16px;
+  padding: 10px 15px;
   border-width: 2px;
   box-shadow: 3.5px 3.5px 0 0 var(--tomato);
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
 .isMobile .socials {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 12px;
+}
+
+/* Narrow / short cover displays (e.g. iPhone Duo front screen) */
+@media (max-width: 390px) {
+  .isMobile .stage {
+    padding: calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+      calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+
+  .isMobile .brand {
+    font-size: 19px;
+  }
+
+  .isMobile .nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .isMobile .sayhi {
+    padding: 5px 10px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    box-shadow: 2.5px 2.5px 0 0 var(--cream);
+  }
+}
+
+@media (max-height: 700px) {
+  .isMobile .stage {
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .isMobile .field {
+    min-height: 58px;
+    max-height: 92px;
+    margin-top: 4px;
+  }
+
+  .isMobile .half {
+    border-width: 2px;
+  }
+
+  .isMobile .center {
+    margin: 8px 0 16px;
+  }
+
+  .isMobile .kickwrap {
+    margin-bottom: 6px;
+  }
+
+  .isMobile .kicker {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .isMobile .name {
+    font-size: clamp(42px, 13.5vw, 60px);
+    letter-spacing: -1.5px;
+    line-height: 0.98;
+  }
+
+  .isMobile .dot {
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+  }
+
+  .isMobile .tagline {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .isMobile .chips {
+    gap: 8px;
+  }
+
+  .isMobile .chip {
+    padding: 8px 12px;
+    box-shadow: 2.5px 2.5px 0 0 var(--tomato);
+    font-size: 10.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .isMobile .socials {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 560px) {
+  .isMobile .field {
+    min-height: 40px;
+    max-height: 56px;
+  }
+
+  .isMobile .center {
+    margin: 6px 0 12px;
+  }
+
+  .isMobile .name {
+    font-size: clamp(36px, 12vw, 48px);
+  }
+
+  .isMobile .tagline {
+    font-size: 13px;
+  }
+
+  .isMobile .chip {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
 }
 
 /* Keyframes live in this module: CSS Modules localize animation-name

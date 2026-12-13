@@ -1,9 +1,14 @@
 import { DM_Sans, DM_Serif_Display, Outfit, Paytone_One } from "next/font/google"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import "./globals.css"
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#EFE8DA",
+}
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" })
 

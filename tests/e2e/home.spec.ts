@@ -116,13 +116,50 @@ test.describe("homepage", () => {
       expect(response.status(), route).toBeLessThan(400)
     }
   })
+  test("fits cleanly on a compact cover screen without cream chrome or clipped header", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 340, height: 580 })
+    await page.goto("/")
+
+    await expect(page.locator("body")).toHaveCSS(
+      "background-color",
+      "rgb(26, 37, 64)"
+    )
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+      "content",
+      "#1a2540"
+    )
+    await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+      "content",
+      /viewport-fit=cover/
+    )
+
+    const header = page.locator("header")
+    const heading = page.locator("h1")
+    const chips = page.locator('[aria-label="Featured links"]')
+    const socials = page.getByRole("link", { name: "github" })
+
+    await expect(header).toBeVisible()
+    await expect(page.getByRole("button", { name: "say hi" })).toBeVisible()
+    await expect(heading).toBeVisible()
+    await expect(chips).toBeVisible()
+    await expect(socials).toBeVisible()
+    await expectSeparated(header, heading)
+    await expectSeparated(heading, chips)
+    await expectNoHorizontalOverflow(page)
+
+    const socialsBox = await socials.boundingBox()
+    expect(socialsBox).not.toBeNull()
+    expect(socialsBox!.y + socialsBox!.height).toBeLessThanOrEqual(580)
+  })
 })
 
 for (const width of [320, 390, 844, 1280]) {
   test(`intro stays readable through the name animation at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.goto("/")
-    const intro = page.getByText("strategy, operations & analytics by day.", { exact: false })
+    const intro = page.getByText("AI, analytics & ops by day.", { exact: false })
     const heading = page.locator("h1")
     const chips = page.locator('[aria-label="Featured links"]')
     await expect(intro).toBeVisible()

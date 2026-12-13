@@ -81,4 +81,8 @@
   html {
     @apply font-sans;
   }
+  html:has([data-home-board]),
+  body:has([data-home-board]) {
+    background-color: #1a2540;
+  }
 }
