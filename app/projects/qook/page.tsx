@@ -72,6 +72,7 @@ export default function QookPage() {
         <Walkthrough />
         <footer className={styles.footer}>
           <Link href="/projects">All projects</Link>
+          <Link href="/projects/qook/evals">Dinner Evals</Link>
           <a
             href="https://x.com/zachoelsner"
             target="_blank"

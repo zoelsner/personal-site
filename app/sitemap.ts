@@ -10,6 +10,7 @@ const paths = [
   "/projects/sandlot",
   "/projects/lastdock",
   "/projects/qook",
+  "/projects/qook/evals",
   "/projects/siggy",
   "/projects/telestrations",
 ]
