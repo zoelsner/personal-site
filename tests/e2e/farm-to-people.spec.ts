@@ -10,12 +10,15 @@ for (const width of [320, 390, 1280]) {
     await expect(
       dinner.getByRole("heading", { name: "Mushroom toast with a jammy egg" })
     ).toBeVisible()
+    await expect(
+      dinner.getByText("Mushroom toast with a jammy egg. Ready in 15 minutes.")
+    ).toBeAttached()
     const art = await page
       .locator("svg defs image")
       .evaluateAll((images) =>
         images.map((image) => image.getAttribute("href"))
       )
-    expect(art.length).toBeGreaterThanOrEqual(3)
+    expect(art).toHaveLength(6)
     for (const src of art) {
       const response = await page.request.get(src!)
       expect(response.ok()).toBeTruthy()
@@ -32,6 +35,9 @@ for (const width of [320, 390, 1280]) {
     await expect(
       dinner.getByRole("heading", { name: "Seared pork chops with apple slaw" })
     ).toBeVisible()
+    await expect(
+      dinner.getByText("Seared pork chops with apple slaw. Ready in 25 minutes.")
+    ).toBeAttached()
     await dinner
       .getByRole("button", { name: "Mushroom toast with a jammy egg" })
       .click()
@@ -41,6 +47,7 @@ for (const width of [320, 390, 1280]) {
     const about = dinner.getByRole("button", { name: "How it works" })
     await about.click()
     await expect(dinner.getByText("Before the order closes")).toBeVisible()
+    await expect(dinner.locator("[inert]")).toHaveCount(1)
     await page.keyboard.press("Escape")
     await expect(about).toHaveAttribute("aria-expanded", "false")
     const video = page.getByRole("button", {
@@ -53,6 +60,9 @@ for (const width of [320, 390, 1280]) {
     await expect(
       page.getByRole("link", { name: "Open the app" })
     ).toHaveAttribute("href", "https://farmtopeople-staging.up.railway.app")
+    await expect(
+      page.getByText("Try three sample dinners before signing in")
+    ).toBeVisible()
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBeLessThanOrEqual(width)

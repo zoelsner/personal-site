@@ -37,7 +37,7 @@ const dinners: Dinner[] = [
   {
     dish: "bass",
     title: ["Seared sea bass", "with pomelo & kale"],
-    subtitle: "Sear in lemon butter. Finish with fresh pomelo.",
+    subtitle: "Crisp skin in olive oil, wilted kale, butter, lemon and pomelo.",
     word: "POMELO",
     time: 15,
     tone: ["#ffceae", "#f69870", "#6d281b", "#fff4cb"],
@@ -55,7 +55,7 @@ const dinners: Dinner[] = [
   {
     dish: "chops",
     title: ["Seared pork chops", "with apple slaw"],
-    subtitle: "Cast iron for the chops. Apple and fennel for crunch.",
+    subtitle: "Golden seared chops. Shaved apple and fennel on the side.",
     word: "APPLES",
     time: 25,
     tone: ["#f9dc8a", "#efa849", "#642e18", "#fff4cb"],

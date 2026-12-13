@@ -59,7 +59,7 @@ export function Watercolors() {
           height="540"
         />
         <clipPath id="stoneware">
-          <ellipse cx="539.5" cy="310.5" rx="414" ry="243" />
+          <ellipse cx="539.5" cy="300" rx="414" ry="233" />
         </clipPath>
         <g id="toast">
           <use href="#sidepic0" clipPath="url(#stoneware)" />
@@ -88,12 +88,6 @@ export function Watercolors() {
         <g id="segment">
           <use href="#platepic1" clipPath="url(#seg)" />
         </g>
-        <clipPath id="parmesan">
-          <path d="M131 349L144 331L143 321L177 281L182 286L191 269L206 276L211 269L242 299L233 309L216 345L202 372L194 378L174 365L163 357L156 364Z" />
-        </clipPath>
-        <g id="parm">
-          <use href="#platepic0" clipPath="url(#parmesan)" />
-        </g>
         <clipPath id="port">
           <path d="M213 343Q268 307 291 363Q296 384 270 392L253 393L238 426L210 420L216 399L235 369L219 373L206 368Z" />
         </clipPath>
@@ -105,51 +99,6 @@ export function Watercolors() {
         </clipPath>
         <g id="leaf">
           <use href="#platepic0" clipPath="url(#vein)" />
-        </g>
-        <linearGradient id="greens" x1=".12" y1=".9" x2=".9" y2=".3">
-          <stop stopColor="#364929" />
-          <stop offset=".26" stopColor="#5e8331" />
-          <stop offset=".57" stopColor="#bbbd54" />
-          <stop offset=".8" stopColor="#8b9a2b" />
-          <stop offset="1" stopColor="#4c6f28" />
-        </linearGradient>
-        <linearGradient id="stem" x1="0" y1=".1" x2=".2" y2="1">
-          <stop stopColor="#88a038" />
-          <stop offset=".36" stopColor="#dca298" />
-          <stop offset=".57" stopColor="#fae2b9" />
-          <stop offset="1" stopColor="#fffae9" />
-        </linearGradient>
-        <g id="ramp" stroke="#495c26" strokeWidth="1" strokeLinejoin="round">
-          <path
-            d="M37 134Q39 165 20 186Q13 194 18 198Q25 206 35 190Q49 166 43 134Z"
-            fill="url(#stem)"
-            stroke="#a78350"
-          />
-          <path
-            d="M40 148C43 115 -8 80 35 4C24 45 88 61 40 148"
-            fill="url(#greens)"
-          />
-          <path
-            d="M41 145Q41 92 84 78C124 65 110 40 140 26C110 117 74 90 41 145Z"
-            fill="url(#greens)"
-          />
-          <g fill="none" strokeLinecap="round">
-            <path
-              d="M22 196q18-12 19-51M42 147C43 108 66 102 98 84Q122 67 137 34M40 147C54 61 22 61 34 10"
-              stroke="#fbea96"
-              strokeWidth="2.2"
-              opacity=".82"
-            />
-            <path
-              d="M39 138C43 105 15 59 30 25M50 116Q69 97 87 90M40 124C46 84 28 72 31 44M49 109C61 75 43 69 38 48M65 103L114 69M83 99Q113 90 125 65"
-              opacity=".6"
-            />
-            <path
-              d="M20 198l-8 11m10-11-2 12m-1-13-12 5m11-4-5 17"
-              stroke="#b07941"
-              strokeWidth="1.2"
-            />
-          </g>
         </g>
         <g id="herb" fill="none" strokeLinecap="round">
           <path
@@ -218,13 +167,11 @@ export function Watercolors() {
 }
 
 const bounds = {
-  toast: "122 64 836 494",
-  bass: "122 64 836 494",
-  chops: "122 64 836 494",
+  toast: "122 64 836 474",
+  bass: "122 64 836 474",
+  chops: "122 64 836 474",
   shroom: "202 323 92 108",
   leaf: "149 146 143 190",
-  parm: "126 263 117 122",
-  ramp: "0 0 145 220",
   pomelo: "47 320 185 130",
   segment: "399 129 130 141",
   apple: "321 278 208 205",
