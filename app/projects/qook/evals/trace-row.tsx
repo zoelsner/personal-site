@@ -77,6 +77,9 @@ export function TraceRow({
           <div className={styles.panel}>
             <div className={styles.caseId}>
               <code>{item.id}</code>
+              <a className={styles.textLink} href="#overview">
+                Back to chart
+              </a>
               <span>{item.genMs.toLocaleString("en-US")} ms generation</span>
             </div>
             <div>

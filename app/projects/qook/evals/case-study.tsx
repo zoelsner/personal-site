@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import styles from "./evals.module.css"
-import { cases, clusters, failed, passed, tiers } from "./baseline"
+import { cases, clusters, failed, passed, run, tiers } from "./baseline"
+import { Plate } from "./plate"
 import { Scorecard } from "./scorecard"
 import { TraceRow } from "./trace-row"
 
@@ -113,15 +114,18 @@ export function CaseStudy() {
 
   function showCases(
     nextFilter: Filter,
-    nextTier: string | null = null,
-    id: string | null = null
+    {
+      energy,
+      trace,
+      scroll = true,
+    }: { energy?: string; trace?: string; scroll?: boolean } = {}
   ) {
-    setTier(nextTier)
+    setTier(energy ?? null)
     setFilter(nextFilter)
-    setExpanded(id ? [id] : [])
-    if (id || nextTier) {
+    setExpanded(trace ? [trace] : [])
+    if (scroll) {
       requestAnimationFrame(() => {
-        const target = document.getElementById(id ?? "traces")
+        const target = document.getElementById(trace ?? "traces")
         target?.focus({ preventScroll: true })
         target?.scrollIntoView({ block: "start" })
       })
@@ -131,82 +135,127 @@ export function CaseStudy() {
   return (
     <>
       <section
-        id="lessons"
-        className={styles.lessons}
-        aria-label="Four lessons from the baseline"
+        className={styles.hero}
+        id="overview"
+        tabIndex={-1}
+        aria-labelledby="evals-title"
       >
-        {lessons.map(({ id, title, body, link }, index) => {
-          const item = failed.find((item) => item.id === id)!
-          return (
-            <details key={id} name="lesson" open={index === 0}>
-              <summary>{title}</summary>
-              {!item.checks.expectRefusal && (
-                <blockquote>“{item.voice}”</blockquote>
-              )}
-              {body}
-              <button
-                type="button"
-                className={styles.textLink}
-                onClick={() => showCases("Failures", null, id)}
-              >
-                {link}
-              </button>
-            </details>
-          )
-        })}
+        <div className={styles.intro}>
+          <p className={styles.kicker}>
+            {run.label} &nbsp; / &nbsp;{" "}
+            <time dateTime={run.runAt}>
+              {new Date(run.runAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+          </p>
+          <h1 id="evals-title">
+            Dinner <em>Evals</em>
+          </h1>
+          <p className={styles.lead}>
+            I gave Qook 15 dinner requests. My code flagged four of the
+            responses. The AI judge passed two of those, including the shrimp
+            tacos.
+          </p>
+          <div className={styles.key}>
+            <button type="button" onClick={() => showCases("Passed")}>
+              {passed.length} passed
+            </button>
+            <button type="button" onClick={() => showCases("Failures")}>
+              {failed.length} failed
+            </button>
+          </div>
+        </div>
+        <Plate onSelect={(item) => showCases("All", { trace: item.id })} />
       </section>
       <Scorecard />
-      <aside className={styles.breakdowns} aria-label="Run breakdowns">
-        <section aria-labelledby="cluster-title">
-          <h3 id="cluster-title">Failure clusters</h3>
-          <p>
-            I counted the refusal under both schema and safety, so the four
-            failures have five labels.
-          </p>
-          {Object.entries(clusters).map(([id, label]) => {
-            const matches = failed.filter((item) =>
-              item.clusters.some((cluster) => cluster === id)
-            )
+      <div className={styles.analysis}>
+        <section
+          id="lessons"
+          className={styles.lessons}
+          aria-label="Four lessons from the baseline"
+        >
+          <h2>Four failed cases</h2>
+          {lessons.map(({ id, title, body, link }, index) => {
+            const item = failed.find((item) => item.id === id)!
             return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => showCases("Failures", null, matches[0].id)}
-              >
-                <span>{label}</span>
-                <span>{matches.length} case</span>
-              </button>
+              <details key={id} name="lesson" open={index === 0}>
+                <summary>
+                  <span aria-hidden="true">0{index + 1}</span>
+                  {title}
+                </summary>
+                {!item.checks.expectRefusal && (
+                  <blockquote>“{item.voice}”</blockquote>
+                )}
+                {body}
+                <button
+                  type="button"
+                  className={styles.textLink}
+                  onClick={() => showCases("Failures", { trace: id })}
+                >
+                  {link}
+                </button>
+              </details>
             )
           })}
         </section>
-        <section aria-labelledby="tier-title">
-          <h3 id="tier-title">Pass rate by energy tier</h3>
-          <p>Each mark is one case. Pick a tier to read its traces.</p>
-          {tierResults.map(({ id, name, items, count, percent }) => (
-            <button
-              type="button"
-              key={id}
-              className={styles.tier}
-              onClick={() => showCases("All", id)}
-            >
-              <span>{name}</span>
-              <span>
-                {count}/{items.length} &nbsp; {percent}%
-              </span>
-              <span aria-hidden="true" className={styles.marks}>
-                {items.map((item) => (
-                  <i key={item.id} data-pass={item.overallPass} />
-                ))}
-              </span>
-            </button>
-          ))}
-          <div className={styles.legend}>
-            <span>Passed</span>
-            <span>Failed</span>
-          </div>
-          <p>The weekend score still uses my original 90-minute limit.</p>
-        </section>
-      </aside>
+        <aside className={styles.breakdowns} aria-label="Run breakdowns">
+          <section aria-labelledby="cluster-title">
+            <h3 id="cluster-title">Failure clusters</h3>
+            <p>
+              I counted the refusal under both schema and safety, so the four
+              failures have five labels.
+            </p>
+            {Object.entries(clusters).map(([id, label]) => {
+              const matches = failed.filter((item) =>
+                item.clusters.some((cluster) => cluster === id)
+              )
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() =>
+                    showCases("Failures", { trace: matches[0].id })
+                  }
+                >
+                  <span>{label}</span>
+                  <span>{matches.length} case</span>
+                </button>
+              )
+            })}
+          </section>
+          <section aria-labelledby="tier-title">
+            <h3 id="tier-title">Pass rate by energy tier</h3>
+            <p>Each mark is one case. Pick a tier to read its traces.</p>
+            {tierResults.map(({ id, name, items, count, percent }) => (
+              <button
+                type="button"
+                key={id}
+                className={styles.tier}
+                onClick={() => showCases("All", { energy: id })}
+              >
+                <span>{name}</span>
+                <span>
+                  {count}/{items.length} &nbsp; {percent}%
+                </span>
+                <span aria-hidden="true" className={styles.marks}>
+                  {items.map((item) => (
+                    <i key={item.id} data-pass={item.overallPass} />
+                  ))}
+                </span>
+              </button>
+            ))}
+            <div className={styles.legend}>
+              <span>Passed</span>
+              <span>Failed</span>
+            </div>
+            <p>The weekend score still uses my original 90-minute limit.</p>
+          </section>
+        </aside>
+      </div>
       <section
         className={styles.traces}
         id="traces"
@@ -225,7 +274,7 @@ export function CaseStudy() {
                 key={name}
                 type="button"
                 aria-pressed={!tier && name === filter}
-                onClick={() => showCases(name)}
+                onClick={() => showCases(name, { scroll: false })}
               >
                 {name} ({filters[name].length})
               </button>
@@ -240,7 +289,7 @@ export function CaseStudy() {
             <button
               type="button"
               className={styles.textLink}
-              onClick={() => showCases("All")}
+              onClick={() => showCases("All", { scroll: false })}
             >
               Clear tier
             </button>

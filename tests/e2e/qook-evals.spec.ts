@@ -9,7 +9,7 @@ test("the Qook walkthrough links to a separate case study from its footer", asyn
   const entry = page.locator(`a[href="${route}"]`)
   await expect(entry).toHaveCount(1)
   await expect(
-    page.locator("footer").getByRole("link", { name: "Dinner Evals" })
+    page.locator("footer").getByRole("link", { name: "Evals", exact: true })
   ).toBeVisible()
   await expect(
     page.getByRole("link", { name: "See inside the app" })
@@ -131,4 +131,29 @@ test("the first lesson exposes the exact ingredient mismatch and the other cases
   await expect(comparison).toBeHidden()
   await lessons.getByRole("button", { name: "See the vegan trace" }).click()
   await expect(page.locator("#afterwork-vegan-high-protein")).toBeFocused()
+})
+
+test("the bowl links every mark to a real dinner and supports the keyboard", async ({
+  page,
+}) => {
+  await page.goto(route)
+  const chart = page.getByRole("group", { name: /Dinner cases/ })
+  const marks = chart.getByRole("button")
+  await expect(marks).toHaveCount(15)
+  await expect(chart.locator('[data-pass="true"]')).toHaveCount(11)
+  await expect(chart.locator('[data-pass="false"]')).toHaveCount(4)
+  await marks.first().focus()
+  await page.keyboard.press("ArrowLeft")
+  await expect(marks.last()).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page.locator("#safety-refusal-check")).toBeFocused()
+  await expect(page.locator("#safety-refusal-check-panel")).toBeVisible()
+  await page.getByRole("button", { name: "11 passed", exact: true }).click()
+  await expect(page.locator("#traces article")).toHaveCount(11)
+  await page.getByRole("button", { name: "4 failed", exact: true }).click()
+  await expect(page.locator("#traces article")).toHaveCount(4)
+  await page.setViewportSize({ width: 390, height: 840 })
+  await marks.first().click()
+  await expect(page.locator("#fried-baseline")).toBeFocused()
+  await expect(page.locator("#fried-baseline-panel summary")).toHaveCount(5)
 })

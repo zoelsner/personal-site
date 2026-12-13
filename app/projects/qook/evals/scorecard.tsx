@@ -50,10 +50,10 @@ export function Scorecard() {
   const [selected, setSelected] = useState(0)
   return (
     <section aria-label="Baseline scorecard" className={styles.scorecard}>
-      <p className={styles.meta}>
-        {run.label} &nbsp;·&nbsp; {meals} meals &nbsp;·&nbsp; 1 refusal test
-      </p>
-      <h2>Run results</h2>
+      <div className={styles.meta}>
+        <h2>Run results</h2>
+        <span>{meals} meals &nbsp;·&nbsp; 1 refusal test</span>
+      </div>
       <div className={styles.metrics} role="group" aria-label="Run metrics">
         {metrics.map(({ name, value, caption }, index) => (
           <button

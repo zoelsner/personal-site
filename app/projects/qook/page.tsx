@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ProjectHeader } from "@/components/project-page"
 import shared from "@/components/project-page.module.css"
 import { DishGallery, Walkthrough } from "./gallery"
+import { cases, passed } from "./evals/baseline"
 import styles from "./qook.module.css"
 
 const fraunces = localFont({
@@ -72,7 +73,32 @@ export default function QookPage() {
         <Walkthrough />
         <footer className={styles.footer}>
           <Link href="/projects">All projects</Link>
-          <Link href="/projects/qook/evals">Dinner Evals</Link>
+          <Link
+            href="/projects/qook/evals"
+            className={styles.evalLink}
+            title={`Dinner Evals · ${passed.length} of ${cases.length} cases passed`}
+          >
+            <svg
+              aria-hidden="true"
+              width="26"
+              height="26"
+              viewBox="0 0 32 32"
+              fill="none"
+              strokeWidth="6"
+            >
+              <circle cx="16" cy="16" r="12" stroke="var(--rust)" />
+              <circle
+                cx="16"
+                cy="16"
+                r="12"
+                stroke="var(--quiet)"
+                pathLength={cases.length}
+                strokeDasharray={`${passed.length} ${cases.length}`}
+                transform="rotate(-90 16 16)"
+              />
+            </svg>
+            Evals
+          </Link>
           <a
             href="https://x.com/zachoelsner"
             target="_blank"
