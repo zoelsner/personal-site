@@ -1,131 +1,110 @@
 import type { Metadata } from "next"
-import { ProjectPage } from "@/components/project-page"
-import { DockMeAppDemo } from "./dockme-app-demo"
-import { DockMePreview } from "./dockme-preview"
-import styles from "./dockme.module.css"
+import localFont from "next/font/local"
+import Image from "next/image"
+import Link from "next/link"
 
-const LIVE_ANALYSIS_URL = "https://nyc-subway-map.vercel.app/citibike-analysis"
+import { HistoryButton, DemoButton } from "./actions"
+import history from "./dockme-history.json"
+import styles from "./lastdock.module.css"
 
+const fraunces = localFont({
+  src: "../qook/fonts/Fraunces_700Bold.ttf",
+  weight: "700",
+  variable: "--lastdock-display",
+})
+
+const description =
+  "Where do you go when the last dock is taken? Explore three Citi Bike stations on the Lower East Side and watch the LastDock iOS demo."
 export const metadata: Metadata = {
   title: "LastDock",
-  description:
-    "Exploring the last block of a Citi Bike trip: compare historical dock availability, find a nearby backup, and follow LastDock’s development.",
+  description,
   openGraph: {
     title: "LastDock · Zach Oelsner",
-    description:
-      "Exploring the last block of a Citi Bike trip: compare historical dock availability, find a nearby backup, and follow LastDock’s development.",
+    description,
+    url: "/projects/lastdock",
   },
   twitter: {
+    card: "summary_large_image",
     title: "LastDock · Zach Oelsner",
-    description:
-      "Exploring the last block of a Citi Bike trip: compare historical dock availability, find a nearby backup, and follow LastDock’s development.",
+    description,
   },
 }
 
+const friday = history.windows.find((w) => w.key === "4-18")!
+const stanton = friday.stations.find((s) => s.id === history.primaryId)!
+const backupId = history.stations.find(
+  (s) => s.name === "Allen St & Rivington St"
+)!.id
+const rivington = friday.stations.find((s) => s.id === backupId)!
+
 export default function LastDockPage() {
   return (
-    <ProjectPage
-      name="LastDock"
-      accent="#146C7C"
-      accentOn="#fdebcc"
-      kicker={["independent project", "web experiment", "iOS in development"]}
-      tagline="the last block matters."
-      blurb={
-        <>
-          A Citi Bike trip isn&apos;t over until you can dock. I started with a
-          simple question:{" "}
-          <b>
-            when the nearest station fills up, where else could you return the
-            bike?
-          </b>{" "}
-          The web experiment compares captured dock history. It&apos;s the
-          starting point for LastDock, an iOS app in development.
-        </>
-      }
-      heroActions={
-        <div className={styles.heroActions}>
-          <a
-            className={styles.primaryLink}
-            href={LIVE_ANALYSIS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            explore dock history <span aria-hidden="true">↗</span>
-          </a>
-          <span className={styles.linkNote}>
-            Historical patterns · opens the web experiment
-          </span>
-          <a className={styles.demoJump} href="#native-app-demo">
-            watch the app demo <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-      }
-      thinkHeading="from a frustrating ride to an experiment"
-      peekHeading="when to have a backup"
-      think={[
-        {
-          title: "The problem is at the other end",
-          body: "Finding a bike is only half the trip. Arriving at a full station means another detour when you thought you were done.",
-        },
-        {
-          title: "Start with when, then ask where",
-          body: "Pick a day and time in the example. Compare no open docks with almost full, then see what nearby stations offered at those same moments. A better overall average does not tell you whether a backup had room when you needed it.",
-        },
-        {
-          title: "History is evidence, not a promise",
-          body: "These are captured observations, not live availability or an arrival-time forecast. Weather, events, and rebalancing can change the pattern. The native app is a separate work in progress; the web link opens the research that came first.",
-        },
-      ]}
-      previewLayout="full-width"
-      beforePreview={<DockMeAppDemo />}
-      preview={<DockMePreview />}
-      stack={[
-        "Next.js · web",
-        "GBFS station history",
-        "TypeScript",
-        "Expo / React Native · iOS",
-      ]}
-      ctas={[
-        {
-          label: "open the web experiment ↗",
-          href: LIVE_ANALYSIS_URL,
-          external: true,
-          accent: true,
-        },
-      ]}
-      halfCircles={[
-        {
-          tone: "slate",
-          style: {
-            width: 56,
-            height: 28,
-            left: 130,
-            top: 170,
-            transform: "rotate(-14deg)",
-          },
-        },
-        {
-          tone: "navy",
-          style: {
-            width: 46,
-            height: 23,
-            right: 190,
-            top: 205,
-            transform: "rotate(18deg)",
-          },
-        },
-        {
-          tone: "cream",
-          flip: true,
-          style: {
-            width: 60,
-            height: 30,
-            right: 150,
-            top: 340,
-            transform: "rotate(178deg)",
-          },
-        },
-      ]}
-    />
+    <div className={`${styles.page} ${fraunces.variable}`}>
+      <div className={styles.sheet}>
+        <header className={styles.header}>
+          <Link className={styles.name} href="/">
+            Zach Oelsner
+          </Link>
+          <nav aria-label="Primary">
+            <Link className={styles.active} href="/projects">
+              Projects
+            </Link>
+            <Link href="/about">About</Link>
+          </nav>
+        </header>
+        <main>
+          <section className={styles.introBlock} aria-labelledby="project-name">
+            <div className={styles.words}>
+              <p className={styles.tag}>
+                Citi Bike <span>/</span> iOS in development
+              </p>
+              <h1 id="project-name">LastDock</h1>
+              <h2>
+                Where do you go when
+                <br />
+                the last dock is taken?
+              </h2>
+              <p className={styles.lead}>
+                I looked at three stations on the <br />
+                Lower East Side.
+              </p>
+              <div className={styles.actions}>
+                <HistoryButton initialWindow={friday.key} />
+                <DemoButton />
+              </div>
+            </div>
+            <Image
+              className={styles.blockArt}
+              src="/projects/lastdock/allen-street.png"
+              width={1448}
+              height={1086}
+              preload
+              sizes="(max-width: 700px) min(97vw, 470px), (min-width: 1380px) 802px, 59vw"
+              alt="Watercolor of a Lower East Side block with a cyclist, brick walk-ups and a row of blue bikes. A red line connects two intersections."
+            />
+          </section>
+          <section className={styles.example} aria-label="Historical example">
+            <p className={styles.tag}>
+              Fridays, 6–9 pm <span>/</span> Historical sample
+            </p>
+            <div className={styles.pair}>
+              <div>
+                <h3>Allen &amp; Stanton</h3>
+                <p>
+                  No open docks in {stanton.zero} of {friday.n} checks.
+                </p>
+              </div>
+              <div>
+                <h3>Allen &amp; Rivington</h3>
+                <p>
+                  Had room in {rivington.matchedOnePlus} of those{" "}
+                  {friday.primaryUnavailable} checks.
+                </p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
   )
 }

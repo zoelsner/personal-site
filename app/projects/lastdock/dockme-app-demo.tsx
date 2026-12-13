@@ -1,122 +1,108 @@
 import Image from "next/image"
-import styles from "./dockme-app-demo.module.css"
+import { useState } from "react"
+import styles from "./lastdock.module.css"
 
 const mediaPath = "/projects/dockme/native"
-const demoCaption =
-  "LastDock native app demo · synthetic dock/trip data · manual arrival."
-
-const screenshots = [
+const clip = mediaPath + "/demo.mp4"
+const screens = [
   {
-    file: "ride.png",
-    title: "A backup during the ride",
-    description:
-      "The ride screen keeps the selected dock, a swap control, and manual arrival together.",
-    alt: "LastDock demo ride to DUMBO, showing a selected dock, a backup dock with a Swap button, and manual arrival because location is unavailable.",
+    label: "Demo",
+    file: "dock-comparison.png",
+    alt: "Compare docks near DUMBO",
+    text: "Choose a dock, switch to a backup on the ride and confirm arrival manually.",
   },
   {
+    label: "Ride",
+    file: "ride.png",
+    alt: "Ride with a backup dock and a Swap button",
+    text: "Keep the backup within reach. If the first station fills up, tap Swap.",
+  },
+  {
+    label: "Finish",
     file: "summary.png",
-    title: "A separate finish capture",
-    description:
-      "The verified summary after finishing. The recording ends at the arrival and finish controls.",
-    alt: "LastDock demo trip summary showing Trip finished and explaining that a mid-ride dock swap leaves no prediction to score.",
+    alt: "Finished trip summary",
+    text: "See the completed trip. If you switched docks, the original prediction goes unscored.",
   },
 ]
 
 export function DockMeAppDemo() {
+  const [view, setView] = useState(0)
+  const [failed, setFailed] = useState(false)
+  // The demo only mounts when the visitor chooses Watch demo.
+  const [playOnOpen] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const screen = screens[view]
+  const src = mediaPath + "/" + screen.file
   return (
-    <section
-      id="native-app-demo"
-      className={styles.section}
-      aria-labelledby="native-app-title"
-    >
-      <header className={styles.header}>
-        <div>
-          <p className={styles.eyebrow}>iOS app · in development</p>
-          <h3 id="native-app-title">Inside the app.</h3>
-          <p className={styles.intro}>
-            Choose a dock, keep a backup within reach, and confirm arrival.
-            Here’s the native flow in a short demo.
-          </p>
-          <p className={styles.developmentNote}>
-            UI prototype under testing; live routing and physical riding
-            validation pending.
-          </p>
-        </div>
-        <span className={styles.demoLabel}>Synthetic demo data</span>
-      </header>
-
-      <div className={styles.mediaGrid}>
-        <figure className={styles.recording}>
-          <div className={styles.phone}>
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={`${mediaPath}/dock-comparison.png`}
-              width={444}
-              height={960}
-              aria-label="Play the LastDock native app demo"
-              aria-describedby="native-demo-caption"
+    <>
+      <div className={styles.demoCopy}>
+        <div className={styles.modes} role="group" aria-label="App views">
+          {screens.map((s, i) => (
+            <button
+              key={s.label}
+              aria-pressed={i === view}
+              onClick={() => setView(i)}
             >
-              <source src={`${mediaPath}/demo.mp4`} type="video/mp4" />
-              Your browser cannot play this video. Open the MP4 using the link
-              below.
-            </video>
-          </div>
-          <figcaption id="native-demo-caption">
-            <b>29-second silent recording · press play to watch</b>
-            <span>{demoCaption}</span>
-            <a
-              href={`${mediaPath}/demo.mp4`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open the recording ↗
-            </a>
-            <details className={styles.description}>
-              <summary>What the recording shows</summary>
-              <p>
-                Select DUMBO, compare three dock choices, choose an alternative,
-                start the demo ride, swap to the backup, and confirm arrival
-                manually. The recording ends at the finish controls. The
-                completed summary is shown in a separate screenshot.
-              </p>
-            </details>
-          </figcaption>
-        </figure>
-
-        <div
-          className={styles.screenshots}
-          aria-label="Actual native app screenshots"
-        >
-          {screenshots.map((screenshot) => (
-            <figure className={styles.screenshot} key={screenshot.file}>
-              <a
-                className={styles.imageLink}
-                href={`${mediaPath}/${screenshot.file}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open full-size screenshot: ${screenshot.title}`}
-              >
-                <Image
-                  src={`${mediaPath}/${screenshot.file}`}
-                  alt={screenshot.alt}
-                  width={1170}
-                  height={2532}
-                  sizes="(max-width: 560px) 220px, (max-width: 880px) 35vw, 230px"
-                />
-              </a>
-              <figcaption>
-                <h4>{screenshot.title}</h4>
-                <p>{screenshot.description}</p>
-                <span>
-                  Actual app capture · synthetic data · tap to enlarge
-                </span>
-              </figcaption>
-            </figure>
+              {s.label}
+            </button>
           ))}
         </div>
+        <p aria-live="polite">{screen.text}</p>
+        <p className={styles.note}>
+          iOS prototype with simulated trip data. The 29-second recording is
+          silent.
+        </p>
+        {view === 0 && (
+          <a
+            className={styles.underlined}
+            href={clip}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open recording
+          </a>
+        )}
       </div>
-    </section>
+      <div className={styles.capture}>
+        {view === 0 && !failed ? (
+          <video
+            aria-label="DUMBO dock selection and ride demo"
+            src={clip}
+            controls
+            playsInline
+            muted
+            preload="metadata"
+            poster={src}
+            width={444}
+            height={960}
+            autoPlay={playOnOpen}
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <a
+            href={src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={"Open full-size screenshot: " + screen.alt}
+          >
+            <Image
+              src={src}
+              width={1170}
+              height={2532}
+              sizes="235px"
+              alt={screen.alt}
+            />
+          </a>
+        )}
+      </div>
+      {failed && view === 0 && (
+        <p role="status" className={styles.fallback}>
+          Playback unavailable here. Use the recording link to watch the demo.
+        </p>
+      )}
+    </>
   )
 }

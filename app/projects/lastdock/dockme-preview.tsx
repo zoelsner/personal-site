@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import history from "./dockme-history.json"
+import panel from "./lastdock.module.css"
 import styles from "./dockme.module.css"
 
 const days = [
@@ -72,13 +73,136 @@ function DockDistribution({ counts, n }: { counts: Counts; n: number }) {
   )
 }
 
-export function DockMePreview() {
-  const initial = history.windows.find(
-    (window) => window.key === history.defaultWindow
-  )!
-  const [selectedKey, setSelectedKey] = useState(initial.key)
+const backups = history.stations
+  .filter((s) => s.id !== history.primaryId)
+  .sort((a, b) => a.straightLineMeters - b.straightLineMeters)
+export function DockHistory({
+  when,
+  setWhen,
+}: {
+  when: string
+  setWhen: (key: string) => void
+}) {
+  const w = history.windows.find((entry) => entry.key === when)!
+  const blocked = w.primaryUnavailable
+  const dest = primaryCounts(w)
+  return (
+    <>
+      <p>
+        When I couldn’t return a bike at Allen &amp; Stanton, which nearby
+        stations had room?
+      </p>
+      <div className={panel.pickers}>
+        <label>
+          Day of week
+          <select
+            value={w.dayIndex}
+            onChange={(e) => setWhen(e.target.value + "-" + w.startHour)}
+          >
+            {days.map((day, i) => (
+              <option key={day} value={i}>
+                {day}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          New York time
+          <select
+            value={w.startHour}
+            onChange={(e) => setWhen(w.dayIndex + "-" + e.target.value)}
+          >
+            {hours.map((period, i) => (
+              <option key={period} value={i * 3}>
+                {period}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <section aria-live="polite" aria-atomic="true" className={panel.result}>
+        <h3>Allen &amp; Stanton</h3>
+        <p>
+          Unavailable in{" "}
+          <strong>
+            {blocked} of {w.n} checks
+          </strong>
+          .{" "}
+          {dest.zero === blocked ? (
+            blocked > 0 && "Each time, there were no open docks."
+          ) : (
+            <>
+              {dest.zero} had no open docks. Returns were paused in{" "}
+              {blocked - dest.zero} other{" "}
+              {blocked - dest.zero === 1 ? "check" : "checks"}.
+            </>
+          )}
+        </p>
+        {blocked ? (
+          <>
+            <h4>
+              Backups with room during{" "}
+              {blocked === 1 ? "that check" : "those " + blocked + " checks"}
+            </h4>
+            {backups.map((station) => {
+              const n = w.stations.find(
+                (s) => s.id === station.id
+              )!.matchedOnePlus
+              const name = station.name
+                .replaceAll(" St ", " ")
+                .replace(/ St$/, "")
+              return (
+                <div key={station.id} className={panel.backup}>
+                  <span>{name}</span>
+                  <strong>
+                    {n} of {blocked}
+                  </strong>
+                  <meter
+                    min={0}
+                    max={blocked}
+                    value={n}
+                    aria-label={name + " availability"}
+                  />
+                </div>
+              )
+            })}
+          </>
+        ) : (
+          <p className={panel.empty}>
+            Allen &amp; Stanton accepted returns and had space at every check.
+            There are no blocked returns to compare.
+          </p>
+        )}
+      </section>
+      <p className={panel.note}>
+        Sep 12 to Oct 3, 2026 · NYC Citi Bike station history. Each check
+        captures all three stations at the same moment. Current availability may
+        differ.
+      </p>
+      <a
+        className={panel.underlined}
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://nyc-subway-map.vercel.app/citibike-analysis"
+      >
+        Open the full analysis
+      </a>
+      <details>
+        <summary>Station details</summary>
+        <StationDetails selected={w} setSelectedKey={setWhen} />
+      </details>
+    </>
+  )
+}
+
+function StationDetails({
+  selected,
+  setSelectedKey,
+}: {
+  selected: Window
+  setSelectedKey: (key: string) => void
+}) {
   const [metric, setMetric] = useState<"zero" | "nearFull">("zero")
-  const selected = history.windows.find((window) => window.key === selectedKey)!
   const primary = primaryCounts(selected)
   const alternatives = selected.stations
     .filter((station) => station.id !== history.primaryId)
@@ -93,42 +217,13 @@ export function DockMePreview() {
 
   return (
     <figure className={styles.example} aria-labelledby="dock-example-title">
-      <div className={styles.exampleHeader}>
-        <span className={styles.wordmark}>
-          <span aria-hidden="true">L</span> LastDock / field notes
-        </span>
-        <span className={styles.sampleLabel}>Historical example</span>
-      </div>
-      <div className={styles.exampleBody}>
-        <p className={styles.eyebrow}>Allen &amp; Stanton · Lower East Side</p>
+      <div>
         <h4 id="dock-example-title" className={styles.exampleTitle}>
           Plan the last block.
         </h4>
-        <p className={styles.exampleIntro}>
-          <b>Friday, 6–9 pm stood out.</b> The destination had no open docks in{" "}
-          {primaryCounts(initial).zero} of {initial.n} checks — the highest
-          share of the 56 three-hour windows in this sample.
-        </p>
         <div className={styles.explorerGrid}>
           <div>
             <div className={styles.controls}>
-              <label>
-                Day of week
-                <select
-                  value={selected.dayIndex}
-                  onChange={(event) =>
-                    setSelectedKey(
-                      `${event.target.value}-${selected.startHour}`
-                    )
-                  }
-                >
-                  {days.map((day, index) => (
-                    <option value={index} key={day}>
-                      {day}
-                    </option>
-                  ))}
-                </select>
-              </label>
               <label>
                 Show on the time map
                 <select
@@ -426,7 +521,7 @@ export function DockMePreview() {
             coverage; this is a display guard, not statistical confidence.
           </p>
           <a href={history.endpoint} target="_blank" rel="noopener noreferrer">
-            Public history source ↗
+            Public history source
           </a>
         </details>
       </figcaption>
