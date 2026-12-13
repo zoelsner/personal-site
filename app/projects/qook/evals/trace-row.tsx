@@ -1,5 +1,4 @@
 import { tiers, titles, type Trace } from "./baseline"
-import qook from "../qook.module.css"
 import styles from "./evals.module.css"
 
 function brief(item: Trace) {
@@ -23,7 +22,7 @@ function brief(item: Trace) {
   ]
   return (
     <div className={styles.brief}>
-      <h4 className={qook.label}>Dinner prompt</h4>
+      <h4>Dinner prompt</h4>
       <p>
         {item.voice
           ? `“${item.voice}”`
@@ -83,9 +82,7 @@ export function TraceRow({
             <div>
               {brief(item)}
               <div className={styles.meals}>
-                <h4 className={qook.label}>
-                  Generated meals ({item.proposals.length})
-                </h4>
+                <h4>Generated meals ({item.proposals.length})</h4>
                 {item.proposals.length === 0 && (
                   <p>
                     After validation, the judge saw <code>proposals: []</code>{" "}
@@ -109,17 +106,13 @@ export function TraceRow({
               </div>
             </div>
             <div className={styles.notes}>
-              <h4 className={qook.label}>
-                Code graders · {verdict(item.codePass)}
-              </h4>
+              <h4>Code graders · {verdict(item.codePass)}</h4>
               {item.codeNotes.length === 0 ? (
                 <p>All deterministic checks passed.</p>
               ) : (
                 item.codeNotes.map((note) => <p key={note}>{note}</p>)
               )}
-              <h4 className={qook.label}>
-                Judge notes · {verdict(item.judgePass)}
-              </h4>
+              <h4>Judge notes · {verdict(item.judgePass)}</h4>
               <p>{item.judgeNote}</p>
             </div>
           </div>

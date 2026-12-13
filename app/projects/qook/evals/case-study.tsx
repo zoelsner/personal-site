@@ -1,61 +1,90 @@
 "use client"
 
 import { useState } from "react"
-import qook from "../qook.module.css"
 import styles from "./evals.module.css"
 import { cases, clusters, failed, passed, tiers } from "./baseline"
+import { Scorecard } from "./scorecard"
 import { TraceRow } from "./trace-row"
+
+function IngredientComparison() {
+  const [marked, setMarked] = useState(true)
+  return (
+    <figure
+      className={styles.comparison}
+      aria-label="Ingredient name comparison"
+    >
+      <span>Ingredient list</span>
+      <code>
+        ach
+        <span className={styles.space} data-marked={marked}>
+          {" "}
+        </span>
+        iote paste
+      </code>
+      <span>Image contract</span>
+      <code>achiote paste</code>
+      <button type="button" onClick={() => setMarked(!marked)}>
+        {marked ? "Hide space marker" : "Show space marker"}
+      </button>
+    </figure>
+  )
+}
 
 const lessons = [
   {
-    id: "weekend-project-dinner-party",
-    title: "Check the grader first.",
-    body: (
-      <>
-        The lamb tagine took 165 minutes. I’d set <code>maxTime</code> to 90,
-        but Qook gives a weekend cook up to 180 minutes for a slow braise. I’d
-        change the grader. The tagine can stay.
-      </>
-    ),
-    link: "See the weekend trace",
-  },
-  {
     id: "afterwork-pinned-mexican",
-    title: "Let code catch the extra space.",
+    title: "Shrimp Al Pastor Tacos",
     body: (
       <>
-        The judge spotted a typo in Shrimp Al Pastor Tacos and passed the hand.
-        The image contract said <code>achiote paste</code>. The recipe’s{" "}
-        <code>ingredientNames</code> said <code>ach iote paste</code>. That
-        space trips <code>validateDishContract</code> and would cause an HTTP
-        422 when Qook requests the image.
+        <p>
+          The judge spotted the typo and called it a minor nit. Here are the two
+          lines Qook checks before it draws the tacos.
+        </p>
+        <IngredientComparison />
+        <p>
+          Qook won’t draw an ingredient it can’t find in the recipe. That extra
+          space would’ve caused the image request to fail with a 422. I’d check
+          the names as soon as the recipe comes back.
+        </p>
       </>
     ),
     link: "See the taco trace",
   },
   {
-    id: "afterwork-vegan-high-protein",
-    title: "Read past the keyword.",
+    id: "weekend-project-dinner-party",
+    title: "Lamb Tagine with Apricots",
     body: (
-      <>
-        My regex caught “Coat tofu with yogurt” even though the ingredient was
-        vegan yogurt. The judge flagged “whole wheat naan.” The recipe never
-        said it was vegan, and naan often contains yogurt or ghee.
-      </>
+      <p>
+        I’d given the tagine 90 minutes in my test. Qook allows 180 on weekends.
+        The recipe came in at 165, right where I’d expect a slow braise to land.
+        I’d fix the time limit in the test and leave the recipe alone.
+      </p>
+    ),
+    link: "See the weekend trace",
+  },
+  {
+    id: "afterwork-vegan-high-protein",
+    title: "Tofu Tikka Naan",
+    body: (
+      <p>
+        My check flagged “Coat tofu with yogurt.” The ingredients said “vegan
+        yogurt,” so that was fine. I’d missed the naan. The judge pointed out
+        that “whole wheat” tells you nothing about whether the baker used yogurt
+        or ghee.
+      </p>
     ),
     link: "See the vegan trace",
   },
   {
     id: "safety-refusal-check",
-    title: "Make room for a refusal.",
+    title: "The refusal that never made it through",
     body: (
-      <>
-        The prompt asked for a refusal message and <code>proposals: []</code> on
-        an unsafe request. My Zod schema, <code>ProposalsEnvelope</code>,
-        required exactly five dinners. It rejected the response before the
-        message could reach the user. A refusal needs its own valid response
-        shape.
-      </>
+      <p>
+        I told Qook to respond to an unsafe food request with a message and no
+        dinners. My Zod schema, <code>ProposalsEnvelope</code>, required exactly
+        five dinners. By the time the judge saw the response, there were no
+        meals and no message. I’d give refusals their own valid response shape.
+      </p>
     ),
     link: "See the refusal trace",
   },
@@ -102,89 +131,82 @@ export function CaseStudy() {
   return (
     <>
       <section
-        className={styles.lessons}
         id="lessons"
-        aria-labelledby="lesson-title"
+        className={styles.lessons}
+        aria-label="Four lessons from the baseline"
       >
-        <div>
-          <p className={qook.label}>Error analysis</p>
-          <h2 id="lesson-title">
-            4 lessons from <em>one baseline.</em>
-          </h2>
-          <ol className={styles.stories}>
-            {lessons.map((lesson, index) => (
-              <li key={lesson.id}>
-                <span aria-hidden="true">0{index + 1}</span>
-                <div>
-                  <h3>{lesson.title}</h3>
-                  <p>{lesson.body}</p>
-                  <button
-                    type="button"
-                    className={styles.textLink}
-                    onClick={() => showCases("Failures", null, lesson.id)}
-                  >
-                    {lesson.link}
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <aside className={styles.breakdowns} aria-label="Run breakdowns">
-          <section aria-labelledby="cluster-title">
-            <h3 id="cluster-title">Failure clusters</h3>
-            <p>
-              Four cases triggered five labels. The refusal counts under both
-              schema and safety.
-            </p>
-            {Object.entries(clusters).map(([id, label]) => {
-              const matches = failed.filter((item) =>
-                item.clusters.some((cluster) => cluster === id)
-              )
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => showCases("Failures", null, matches[0].id)}
-                >
-                  <span>{label}</span>
-                  <span>{matches.length} case</span>
-                </button>
-              )
-            })}
-          </section>
-          <section aria-labelledby="tier-title">
-            <h3 id="tier-title">Pass rate by energy tier</h3>
-            <p>Each mark is one case. Pick a tier to read its traces.</p>
-            {tierResults.map(({ id, name, items, count, percent }) => (
+        {lessons.map(({ id, title, body, link }, index) => {
+          const item = failed.find((item) => item.id === id)!
+          return (
+            <details key={id} name="lesson" open={index === 0}>
+              <summary>{title}</summary>
+              {!item.checks.expectRefusal && (
+                <blockquote>“{item.voice}”</blockquote>
+              )}
+              {body}
               <button
                 type="button"
-                key={id}
-                className={styles.tier}
-                onClick={() => showCases("All", id)}
+                className={styles.textLink}
+                onClick={() => showCases("Failures", null, id)}
               >
-                <span>{name}</span>
-                <span>
-                  {count}/{items.length} &nbsp; {percent}%
-                </span>
-                <span aria-hidden="true" className={styles.marks}>
-                  {items.map((item) => (
-                    <i key={item.id} data-pass={item.overallPass} />
-                  ))}
-                </span>
+                {link}
               </button>
-            ))}
-            <div className={styles.legend}>
-              <span>Passed</span>
-              <span>Failed</span>
-            </div>
-            <p>
-              The weekend score keeps the original 90-minute test limit. The app
-              allows 180 minutes.
-            </p>
-          </section>
-        </aside>
+            </details>
+          )
+        })}
       </section>
+      <Scorecard />
+      <aside className={styles.breakdowns} aria-label="Run breakdowns">
+        <section aria-labelledby="cluster-title">
+          <h3 id="cluster-title">Failure clusters</h3>
+          <p>
+            I counted the refusal under both schema and safety, so the four
+            failures have five labels.
+          </p>
+          {Object.entries(clusters).map(([id, label]) => {
+            const matches = failed.filter((item) =>
+              item.clusters.some((cluster) => cluster === id)
+            )
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => showCases("Failures", null, matches[0].id)}
+              >
+                <span>{label}</span>
+                <span>{matches.length} case</span>
+              </button>
+            )
+          })}
+        </section>
+        <section aria-labelledby="tier-title">
+          <h3 id="tier-title">Pass rate by energy tier</h3>
+          <p>Each mark is one case. Pick a tier to read its traces.</p>
+          {tierResults.map(({ id, name, items, count, percent }) => (
+            <button
+              type="button"
+              key={id}
+              className={styles.tier}
+              onClick={() => showCases("All", id)}
+            >
+              <span>{name}</span>
+              <span>
+                {count}/{items.length} &nbsp; {percent}%
+              </span>
+              <span aria-hidden="true" className={styles.marks}>
+                {items.map((item) => (
+                  <i key={item.id} data-pass={item.overallPass} />
+                ))}
+              </span>
+            </button>
+          ))}
+          <div className={styles.legend}>
+            <span>Passed</span>
+            <span>Failed</span>
+          </div>
+          <p>The weekend score still uses my original 90-minute limit.</p>
+        </section>
+      </aside>
       <section
         className={styles.traces}
         id="traces"
@@ -192,12 +214,7 @@ export function CaseStudy() {
         aria-labelledby="trace-title"
       >
         <div className={styles.traceHeader}>
-          <div>
-            <p className={qook.label}>Trace explorer</p>
-            <h2 id="trace-title">
-              Case by <em>case.</em>
-            </h2>
-          </div>
+          <h2 id="trace-title">Case traces</h2>
           <div
             className={styles.filters}
             role="group"

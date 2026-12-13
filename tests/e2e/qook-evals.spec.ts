@@ -54,6 +54,10 @@ test("breakdowns open the matching traces and preserve recorded verdicts", async
   await expect(page.locator("#safety-refusal-check-panel summary")).toHaveCount(
     0
   )
+  await page
+    .locator("#lessons summary")
+    .filter({ hasText: "Lamb Tagine" })
+    .click()
   await page.getByRole("button", { name: "See the weekend trace" }).click()
   await expect(
     page.locator("#weekend-project-dinner-party-panel")
@@ -72,17 +76,22 @@ test("a mobile reader can inspect the recipe typo and vegan false positive", asy
   await page.getByRole("button", { name: "See the taco trace" }).click()
   await expect(page.locator("#afterwork-pinned-mexican")).toBeInViewport()
   await page
-    .locator("summary")
+    .locator("#traces summary")
     .filter({ hasText: "Shrimp Al Pastor Tacos" })
     .click()
-  await expect(page.locator("details[open]")).toContainText("ach iote paste")
+  await expect(page.locator("#traces details[open]")).toContainText(
+    "ach iote paste"
+  )
   await expect(page.locator("#afterwork-pinned-mexican-panel")).toContainText(
     "Judge notes · Pass"
   )
   const vegan = page.locator("#afterwork-vegan-high-protein")
   await vegan.focus()
   await page.keyboard.press("Enter")
-  await page.locator("summary").filter({ hasText: "Tofu Tikka Naan" }).click()
+  await page
+    .locator("#traces summary")
+    .filter({ hasText: "Tofu Tikka Naan" })
+    .click()
   await expect(
     page.locator("#afterwork-vegan-high-protein-panel details[open]")
   ).toContainText("vegan yogurt")
@@ -97,4 +106,29 @@ test("a mobile reader can inspect the recipe typo and vegan false positive", asy
       .locator("main")
       .evaluate((el) => el.scrollWidth <= el.clientWidth)
   ).toBe(true)
+})
+
+test("the first lesson exposes the exact ingredient mismatch and the other cases open in place", async ({
+  page,
+}) => {
+  await page.goto(route)
+  const lessons = page.locator("#lessons")
+  const comparison = lessons.getByRole("figure")
+  const names = comparison.locator("code")
+  await expect(names).toHaveText(["ach iote paste", "achiote paste"])
+  const space = comparison.locator("[data-marked]")
+  await expect(space).toHaveAttribute("data-marked", "true")
+  await comparison.getByRole("button", { name: "Hide space marker" }).click()
+  await expect(space).toHaveAttribute("data-marked", "false")
+  await expect(names.first()).toHaveText("ach iote paste")
+  await comparison.getByRole("button", { name: "Show space marker" }).click()
+  await expect(space).toHaveAttribute("data-marked", "true")
+  const naan = lessons.locator("summary").filter({ hasText: "Tofu Tikka Naan" })
+  await naan.focus()
+  await page.keyboard.press("Enter")
+  await expect(lessons.locator("details[open]")).toHaveCount(1)
+  await expect(lessons.locator("details[open]")).toContainText("vegan yogurt")
+  await expect(comparison).toBeHidden()
+  await lessons.getByRole("button", { name: "See the vegan trace" }).click()
+  await expect(page.locator("#afterwork-vegan-high-protein")).toBeFocused()
 })

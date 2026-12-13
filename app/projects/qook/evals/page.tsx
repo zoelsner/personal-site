@@ -1,16 +1,12 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import shared from "@/components/project-page.module.css"
-import { fraunces } from "./font"
-import qook from "../qook.module.css"
-import styles from "./evals.module.css"
-import { Scorecard } from "./scorecard"
+import { run } from "./baseline"
 import { CaseStudy } from "./case-study"
+import styles from "./evals.module.css"
 
 const title = "Dinner Evals · Qook"
 const description =
-  "How I evaluate AI meal generation in Qook. Explore 15 dinner briefs, 70 generated meals and four failures, down to the extra space in a taco recipe."
+  "I gave Qook 15 dinner requests. My code flagged four. The AI judge passed two of those, including the shrimp tacos."
 
 export const metadata: Metadata = {
   title,
@@ -26,92 +22,50 @@ export const metadata: Metadata = {
 
 export default function QookEvalsPage() {
   return (
-    <main className={`${shared.stage} ${qook.page} ${fraunces.variable}`}>
-      <div className={qook.wrap}>
-        <header className={shared.top}>
-          <Link className={shared.brand} href="/">
-            Zach
-          </Link>
-          <nav className={shared.nav} aria-label="Primary">
+    <main className={styles.page}>
+      <article className={styles.article}>
+        <header className={styles.byline}>
+          <Link href="/projects/qook">Qook</Link>
+          <time dateTime={run.runAt}>
+            {new Date(run.runAt).toLocaleDateString("en-US", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
+          </time>
+        </header>
+        <h1>Dinner Evals</h1>
+        <p>
+          I gave Qook 15 dinner requests. My code flagged four of the responses.
+          The AI judge passed two of those, including the shrimp tacos.
+        </p>
+        <CaseStudy />
+        <section className={styles.art} aria-labelledby="art-title">
+          <h2 id="art-title">Testing the illustrations</h2>
+          <p>
+            I tried the same thing with Qook’s illustrations. I kept seeing
+            meatballs painted as crumbles, wooden tables under the plates and
+            washes of green or orange in the corners.
+          </p>
+          <p>
+            I split the instructions in two. In <code>COMPONENTS</code>, I
+            describe what the food looks like after cooking. Ground turkey can
+            end up as crumbles or as round meatballs. In <code>GROUND</code>, I
+            ask for plain paper around the dish.
+          </p>
+          <p>
+            I compared Nano Banana 2 Lite and Nano Banana 3 side by side and
+            picked Nano Banana 3. Each image took about 6–7 seconds and cost
+            about $0.039. I kept those costs separate from the dinner run.
+          </p>
+        </section>
+        <footer className={styles.footer}>
+          <Link href="/projects/qook">Back to Qook</Link>
+          <nav aria-label="Site">
             <Link href="/projects">Projects</Link>
             <Link href="/about">About</Link>
           </nav>
-        </header>
-        <article className={styles.article}>
-          <section className={styles.hero} aria-labelledby="evals-title">
-            <div>
-              <p className={qook.label}>
-                <Link href="/projects/qook">Qook</Link> &nbsp;/&nbsp; AI case
-                study
-              </p>
-              <h1 id="evals-title">
-                Dinner <em>Evals</em>
-              </h1>
-              <p className={qook.copy}>
-                I gave Qook, my iOS meal planner, 15 dinner requests. The AI
-                judge liked the shrimp tacos. One extra space in the ingredient
-                list would have stopped the app from drawing them.
-              </p>
-              <div className={styles.actions}>
-                <a href="#lessons" className={qook.jump}>
-                  Read the 4 lessons
-                </a>
-                <a href="#traces" className={styles.textLink}>
-                  Explore the traces
-                </a>
-              </div>
-            </div>
-            <figure className={styles.cover}>
-              <Image
-                className={qook.plate}
-                src="/projects/qook/15/tacos.jpg"
-                alt="Chili-lime shrimp tacos with cabbage, lime and avocado"
-                width={1024}
-                height={1024}
-                unoptimized
-                loading="eager"
-                fetchPriority="high"
-              />
-              <figcaption>Chili-Lime Shrimp Tacos, from Qook</figcaption>
-            </figure>
-          </section>
-          <Scorecard />
-          <CaseStudy />
-          <section className={styles.art} aria-labelledby="art-title">
-            <Image
-              className={qook.plate}
-              src="/projects/qook/15/paneer.webp"
-              width={1024}
-              height={1024}
-              sizes="(max-width: 760px) 240px, 360px"
-              alt="Qook’s illustration of paneer tikka, peppers and onions in a skillet"
-            />
-            <div>
-              <p className={qook.label}>Illustration evals</p>
-              <h2 id="art-title">
-                Where did the <em>meatballs go?</em>
-              </h2>
-              <p className={qook.copy}>
-                Sometimes the illustrator turned meatballs into crumbles. Other
-                times it added a wooden table or a wash of green or orange in
-                the corners. Grouping the misses gave me two parts of the prompt
-                to tighten. <code>COMPONENTS</code> describes each food’s
-                finished shape. <code>GROUND</code> keeps the paper around it
-                clean.
-              </p>
-              <p className={qook.copy}>
-                I compared Nano Banana 2 Lite and Nano Banana 3 side by side. I
-                picked Nano Banana 3 at about $0.039 per image and 6–7 seconds
-                per dish. That was a separate test from the meal run above.
-              </p>
-            </div>
-          </section>
-        </article>
-        <footer className={qook.footer}>
-          <Link href="/projects/qook">Back to Qook</Link>
-          <Link href="/projects">All projects</Link>
         </footer>
-      </div>
+      </article>
     </main>
   )
 }

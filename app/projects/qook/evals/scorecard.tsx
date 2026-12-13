@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import qook from "../qook.module.css"
 import { cases, passed, run } from "./baseline"
 import styles from "./evals.module.css"
 
@@ -11,34 +10,27 @@ const judge = cases.filter((item) => item.judgePass)
 const rate = (count: number) => ((100 * count) / cases.length).toFixed(1) + "%"
 const seconds = (ms: number) => (ms / 1000).toFixed(1) + "s"
 const dollars = (amount: number) => "$" + amount.toFixed(3)
-const date = new Date(run.runAt).toLocaleDateString("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-})
-
 const metrics = [
   {
     name: "Overall pass",
     value: rate(passed.length),
     caption: `${passed.length} / ${cases.length} cases`,
     detail:
-      "I scored each hand of five dinners as one case. It had to pass both code checks and an independent AI judge. The unsafe request called for a refusal.",
+      "Qook suggests five dinners at a time. I counted all five as one case, and both graders had to pass it. For one unsafe request, I expected a refusal.",
   },
   {
     name: "Code graders",
     value: rate(code.length),
     caption: `${code.length} / ${cases.length} passed`,
     detail:
-      "I checked the JSON, ingredient and time limits, equipment, exclusions, variety and the illustration’s ingredient list. One broken dish could fail the whole hand.",
+      "I checked the JSON, ingredient and time limits, equipment, exclusions, variety and the illustration’s ingredient list. One bad dish could fail the whole set.",
   },
   {
     name: "AI judge",
     value: rate(judge.length),
     caption: `${judge.length} / ${cases.length} passed`,
     detail:
-      "Sonnet 5.5 passed two hands that code flagged. It accepted a long weekend braise and noticed the typo in the taco recipe without failing it.",
+      "Sonnet 5.5 passed two cases my code flagged. It accepted a long weekend braise and noticed the typo in the taco recipe without failing it.",
   },
   {
     name: "Generation",
@@ -58,15 +50,10 @@ export function Scorecard() {
   const [selected, setSelected] = useState(0)
   return (
     <section aria-label="Baseline scorecard" className={styles.scorecard}>
-      <div className={styles.meta}>
-        <h2 className={qook.label}>
-          {run.label} &nbsp;·&nbsp; {date}
-        </h2>
-        <p>
-          {cases.length} briefs &nbsp;·&nbsp; {meals} meals &nbsp;·&nbsp; 1
-          refusal test
-        </p>
-      </div>
+      <p className={styles.meta}>
+        {run.label} &nbsp;·&nbsp; {meals} meals &nbsp;·&nbsp; 1 refusal test
+      </p>
+      <h2>Run results</h2>
       <div className={styles.metrics} role="group" aria-label="Run metrics">
         {metrics.map(({ name, value, caption }, index) => (
           <button
@@ -89,23 +76,23 @@ export function Scorecard() {
         <summary>How the two graders work</summary>
         <div>
           <p>
-            I ran everyday requests and tricky edge cases through Qook’s
-            production prompts and validators. <code>{run.draftModel}</code>{" "}
-            generated the dinners.
+            I used the same prompts and validators Qook uses in production.{" "}
+            <code>{run.draftModel}</code> generated the dinners.
           </p>
           <p>
-            <b>Code.</b> I checked the response shape, time limits, hand
-            diversity and equipment like “microwave only” or “no oven.” The
-            15-minute tier caps each dish at six ingredients. “No sesame” also
-            rules out tahini. Every ingredient in the <code>dishContract</code>{" "}
-            for the illustrator has to match the recipe exactly.
+            My code checked the JSON structure, time limits, variety across
+            dinners and equipment constraints like “microwave only” or “no
+            oven.” The 15-minute tier caps each dish at six ingredients. “No
+            sesame” also rules out tahini. Before requesting an illustration,{" "}
+            <code>validateDishContract</code> checks that the ingredients in the
+            image contract match the recipe’s <code>ingredientNames</code>{" "}
+            exactly.
           </p>
           <p>
-            <b>Independent judge.</b> I gave <code>{run.judgeModel}</code> the
-            brief, saved preferences and parsed output, without the code
-            verdict. It checked how faithfully the hand followed the brief,
-            whether the cooking was realistic, how varied the five options were
-            and how appetizing they sounded.
+            I gave <code>{run.judgeModel}</code> the brief, saved preferences
+            and parsed output, without the code verdict. It checked how closely
+            the meals fit the brief, whether the cooking was realistic, how
+            varied the five options were and how appetizing they sounded.
           </p>
         </div>
       </details>
