@@ -36,7 +36,8 @@ for (const width of [320, 390, 1280]) {
     const example = page.getByRole("region", { name: "Historical example" })
     await expect(example).toContainText("No open docks in 53 of 90 checks")
     await expect(example).toContainText("Had room in 37 of those 53 checks")
-    await expect(page.locator("video")).toHaveCount(0)
+    // Only the launch film is on the page up front, and it loads nothing until played.
+    await expect(page.locator('video:not([preload="none"])')).toHaveCount(0)
     await openDetails(page)
     const dialog = page.getByRole("dialog", { name: "Dock history" })
     await expect(dialog).toBeVisible()
@@ -338,4 +339,25 @@ test("the simple picker and detailed time map share a selection", async ({
   await open.click()
   await expect(day).toHaveValue("2")
   await expect(period).toHaveValue("18")
+})
+
+test("LastDock shows the launch film without preloading it", async ({
+  page,
+}) => {
+  await page.goto("/projects/lastdock")
+  const section = page.getByRole("region", {
+    name: "The dock fills up mid-ride.",
+  })
+  const video = section.locator("video")
+  await video.scrollIntoViewIfNeeded()
+  await expect(video).toBeVisible()
+  await expect(video).toHaveAttribute("preload", "none")
+  await expect(video).toHaveAttribute(
+    "poster",
+    "/projects/lastdock/film/launch-film-poster.jpg"
+  )
+  const src = await video.getAttribute("src")
+  const res = await page.request.get(src!)
+  expect(res.status()).toBe(200)
+  expect(res.headers()["content-type"]).toContain("video/mp4")
 })

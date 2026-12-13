@@ -103,6 +103,29 @@ export default function LastDockPage() {
               </div>
             </div>
           </section>
+          <section className={styles.film} aria-labelledby="film-title">
+            <div className={styles.filmHead}>
+              <p className={styles.tag}>
+                Launch film <span>/</span> 24 seconds, sound on
+              </p>
+              <h3 id="film-title">The dock fills up mid-ride.</h3>
+              <p>
+                LastDock keeps watching your dock on the way and moves you to
+                the backup before you get there.
+              </p>
+            </div>
+            <video
+              className={styles.filmVideo}
+              src="/projects/lastdock/film/launch-film.mp4"
+              poster="/projects/lastdock/film/launch-film-poster.jpg"
+              width={1920}
+              height={1080}
+              controls
+              playsInline
+              preload="none"
+              aria-label="LastDock launch film: picking a dock, then rerouting to a backup when it fills mid-ride"
+            />
+          </section>
         </main>
       </div>
     </div>
