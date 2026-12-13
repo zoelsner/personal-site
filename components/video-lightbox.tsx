@@ -250,11 +250,10 @@ export function VideoLightbox({
                 <span className={styles.fallbackPlayIcon} />
               </span>
               <span className={styles.fallbackTitle}>
-                demo video is still uploading
+                The demo couldn’t load.
               </span>
               <span className={styles.fallbackCopy}>
-                The player is wired up. Add the MP4 at {videoSrc} and this will
-                play here.
+                Try the video link below.
               </span>
             </div>
           ) : null}
@@ -266,7 +265,7 @@ export function VideoLightbox({
             target="_blank"
             rel="noopener noreferrer"
           >
-            watch on TikTok →
+            Watch on TikTok
           </a>
         ) : (
           <span className={styles.tiktokPending}>TikTok link coming soon</span>
@@ -291,13 +290,13 @@ export function VideoLightbox({
           <span className={styles.idlePlay}>
             <span className={styles.idlePlayIcon} />
           </span>
-          <span>watch demo · 24s</span>
+          <span>watch demo · 31s</span>
         </div>
         <div className={styles.affordance} aria-hidden="true">
           <span className={styles.playButton}>
             <span className={styles.playIcon} />
           </span>
-          <span className={styles.watchLabel}>watch the 24s demo</span>
+          <span className={styles.watchLabel}>watch the 31s demo</span>
         </div>
       </div>
       {isOpen && typeof document !== "undefined"

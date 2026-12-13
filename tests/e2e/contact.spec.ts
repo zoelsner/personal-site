@@ -45,7 +45,7 @@ test("copy failure selects the address and gives useful feedback", async ({ page
 
 test("contact card opens on shared page shells with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
-  for (const route of ["/about", "/projects", "/projects/ftp"]) {
+  for (const route of ["/about", "/projects", "/projects/siggy"]) {
     await page.goto(route)
     await page.getByRole("button", { name: "say hi" }).click()
     const dialog = page.getByRole("dialog")
