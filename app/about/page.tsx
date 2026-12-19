@@ -7,7 +7,7 @@ import shell from "@/components/site-page.module.css"
 import styles from "./page.module.css"
 
 const description =
-  "Zach Oelsner — analytics consulting, shared Chief of Staff responsibilities at Protiviti, and independent tools for everyday problems. Often involving food."
+  "Zach Oelsner works in analytics and AI adoption at Protiviti and builds independent tools for everyday problems, often involving food."
 
 export const metadata: Metadata = {
   title: "About",
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </h1>
           <p className={shell.subtitle}>
             I’m Zach. I build tools for the small, repetitive problems I keep
-            running into — often somewhere between my grocery cart and dinner.
+            running into, often somewhere between my grocery cart and dinner.
           </p>
         </section>
 
@@ -100,13 +100,14 @@ export default function AboutPage() {
 
         <section className={styles.prose}>
           <p>
-            At Protiviti, my work spans analytics, strategy, and operations: digging into messy systems, checking what the data
-            actually says, and working with a team to get a fix through. I bring
-            that same curiosity to my own projects, where I choose the problem
-            and build the tool. The client work below is about bank remediation;
-            the projects on this site are independent builds, often starting
-            with something bothering me. Like half a produce box going in the
-            trash.
+            At Protiviti, I’m part of the Advanced Analytics and Data Science group.
+            My work spans analytics, client delivery, and AI adoption: digging into
+            messy systems, checking what the data actually says, and working with a
+            team to get a fix through. I bring that same curiosity to my own projects,
+            where I choose the problem and build the tool. The client work below is
+            about bank remediation; the projects on this site are independent builds,
+            often starting with something bothering me. Like half a produce box going
+            in the trash.
           </p>
 
           <div className={styles.block}>
@@ -115,12 +116,12 @@ export default function AboutPage() {
               the day job (“client work”)
             </h2>
             <p>
-              By day I consult for a top-5 card issuer on remediation — finding
-              issues in the functions you’d assume a bank had nailed down: APR,
-              rewards, settlements, minimum payments. We scope the issue,
-              validate the affected population so no one gets missed, and deploy
-              the fix so it doesn’t happen again. Then we make the harmed
-              customers whole — money back, credit-bureau reporting corrected.
+              By day I consult for a top-5 card issuer on remediation, finding issues
+              in the functions you’d assume a bank had nailed down: APR, rewards,
+              settlements, minimum payments. We scope the issue, validate the affected
+              population so no one gets missed, and deploy the fix so it doesn’t happen
+              again. Then we make the harmed customers whole: money back, credit-bureau
+              reporting corrected.
             </p>
             <p className={styles.impact}>
               So far that work has turned up issues across millions of accounts,
@@ -129,7 +130,7 @@ export default function AboutPage() {
             </p>
             <p>
               It takes a lot of analysis, which I enjoy. It takes just as much
-              translation — making complex analytical ideas accessible to people
+              translation: making complex analytical ideas accessible to people
               with real domain expertise but less analytics background, and
               building consensus to push a fix through a bank.
             </p>
@@ -141,24 +142,13 @@ export default function AboutPage() {
               helping the practice work better
             </h2>
             <p>
-              I share the Chief of Staff role for Protiviti’s approximately
-              70-person analytics practice with a colleague. Alongside client
-              work, I help with the day-to-day work of moving practice
-              priorities forward.
+              I’ve shared the Chief of Staff role for Protiviti’s approximately 70-person analytics practice with a colleague, helping move practice priorities forward alongside client work.
             </p>
             <p>
-              I proposed and lead our monthly leadership forum, bringing
-              practice leaders together and inviting leaders from other groups
-              to develop partnerships. It’s a chance to connect people working
-              on related problems and figure out where we can work together.
+              I proposed and led a monthly leadership forum, bringing practice leaders together and inviting leaders from other groups to develop partnerships. It was a chance to connect people working on related problems and figure out where we could work together.
             </p>
             <p>
-              I also help advance AI learning and adoption. I run our office’s
-              training program — 500+ people trained, increasingly on AI — and
-              taught our firm’s AI crash course during its national upskilling
-              push. My favorite moment is when the epiphany lands: someone who’d
-              never touched AI suddenly sees what it can do for their everyday
-              work.
+              I’ve helped advance AI learning and adoption, including running training for a 500+ person office, and taught our firm’s AI crash course during its national upskilling push. My favorite moment is when the epiphany lands: someone who’d never touched AI suddenly sees what it can do for their everyday work.
             </p>
           </div>
 
