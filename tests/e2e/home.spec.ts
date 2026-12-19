@@ -177,7 +177,7 @@ for (const width of [390, 1280]) {
     }
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "about" }).click()
     await expect(page).toHaveURL(/\/about$/)
-    await expect(page.getByText("I share the Chief of Staff role", { exact: false })).toBeVisible()
+    await expect(page.getByText("I've shared the Chief of Staff role", { exact: false })).toBeVisible()
     await page.getByRole("link", { name: "independent projects" }).click()
     await expect(page).toHaveURL(/\/projects$/)
   })
