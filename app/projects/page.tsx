@@ -41,15 +41,6 @@ const projects: Project[] = [
     cTint: "#e8efe6",
   },
   {
-    href: "/projects/sandlot",
-    name: "Sandlot",
-    year: "2026",
-    tag: "Helps me not suck at fantasy baseball. Daily audit, Sunday brief, sources cited.",
-    status: "Shipped · runs daily",
-    c: "#b25a3c",
-    cTint: "#f3e6dd",
-  },
-  {
     href: "/projects/lastdock",
     name: "LastDock",
     year: "2026",
